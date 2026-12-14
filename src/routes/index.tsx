@@ -67,7 +67,7 @@ function CtaButton({ className = "" }: { className?: string }) {
   return (
     <a
       href="#demonstracao"
-      className={`group inline-flex items-center justify-center gap-2 rounded-full bg-brand-gradient px-7 py-4 text-sm font-bold text-primary-foreground shadow-brand transition-transform hover:-translate-y-0.5 ${className}`}
+      className={`group inline-flex items-center justify-center gap-2 rounded-lg bg-brand-gradient px-7 py-4 text-sm font-bold text-primary-foreground shadow-brand transition-transform hover:-translate-y-0.5 ${className}`}
     >
       Solicitar demonstração
       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -97,7 +97,7 @@ function Header() {
         </a>
         <a
           href="#demonstracao"
-          className="rounded-full bg-brand-gradient px-5 py-2.5 text-xs font-bold text-primary-foreground shadow-brand transition-transform hover:-translate-y-0.5 sm:text-sm"
+          className="rounded-lg bg-brand-gradient px-5 py-2.5 text-xs font-bold text-primary-foreground shadow-brand transition-transform hover:-translate-y-0.5 sm:text-sm"
         >
           Solicitar demonstração
         </a>
@@ -107,19 +107,16 @@ function Header() {
 }
 
 const channels = [
-  { label: "WhatsApp · Léo", icon: MessageCircle, item: "Hambúrguer", note: "sem cebola", tone: "bg-success" },
-  { label: "iFood", icon: Store, item: "Combo família", note: "", tone: "bg-destructive" },
-  { label: "Cardápio próprio", icon: LayoutList, item: "Pizza grande", note: "", tone: "bg-brand" },
-  { label: "99Food", icon: Bike, item: "Açaí 500ml", note: "", tone: "bg-chart-4" },
+  { label: "WhatsApp", icon: MessageCircle, tone: "text-success" },
+  { label: "iFood", icon: Store, tone: "text-destructive" },
+  { label: "99Food", icon: Bike, tone: "text-brand-dark" },
+  { label: "Cardápio próprio", icon: LayoutList, tone: "text-brand-dark" },
 ];
 
 function Hero() {
   return (
     <section id="topo" className="relative overflow-hidden bg-hero text-primary-foreground">
-      <div className="absolute inset-0 bg-grid opacity-60" />
-      <div className="anim-blob absolute -right-40 -top-40 h-[520px] w-[520px] bg-brand/25 blur-3xl" />
-      <div className="anim-blob absolute -bottom-52 -left-40 h-[460px] w-[460px] bg-navy-2/70 blur-3xl" />
-      <div className="relative mx-auto grid max-w-[1180px] items-center gap-14 px-5 pb-28 pt-16 lg:grid-cols-[1fr_1.02fr] lg:pt-24">
+      <div className="relative mx-auto grid max-w-[1180px] items-center gap-9 px-5 py-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:py-20">
         <div>
           <Reveal>
             <Tag dark>Gestão de delivery para restaurantes</Tag>
@@ -146,57 +143,23 @@ function Hero() {
           </Reveal>
         </div>
 
-        <Reveal delay={250}>
-          <div className="relative">
-            <div className="rounded-[28px] border border-primary-foreground/15 bg-primary-foreground/[0.06] p-3 shadow-2xl backdrop-blur">
-              <div className="rounded-[20px] bg-background p-5 text-foreground">
-                <div className="mb-4 flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-sm font-bold text-navy">
-                    <LayoutList className="h-4 w-4 text-brand" /> Fila única
-                  </div>
-                  <span className="flex items-center gap-1.5 rounded-full bg-success/10 px-3 py-1 text-[11px] font-semibold text-success">
-                    <span className="h-1.5 w-1.5 rounded-full bg-success anim-pulse" /> ao vivo
-                  </span>
-                </div>
-                <ul className="space-y-2.5">
-                  {channels.map((c, i) => (
-                    <li
-                      key={c.label}
-                      className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-3"
-                      style={{ animation: `slide-in .6s ${0.5 + i * 0.15}s both` }}
-                    >
-                      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${c.tone} text-primary-foreground`}>
-                        <c.icon className="h-5 w-5" />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-navy">{c.item}</p>
-                        <p className="truncate text-xs text-muted-foreground">{c.label}</p>
-                      </div>
-                      {c.note && (
-                        <span className="shrink-0 rounded-full bg-brand-soft px-2.5 py-1 text-[11px] font-bold text-brand-dark">
-                          {c.note}
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <div className="anim-float absolute -left-6 -top-6 hidden items-center gap-2 rounded-2xl bg-background px-4 py-3 text-sm font-semibold text-navy shadow-soft sm:flex">
-              <MessageCircle className="anim-wiggle h-5 w-5 text-success" /> “sem cebola”
-            </div>
-            <div
-              className="anim-float absolute -bottom-6 -right-4 hidden items-center gap-2 rounded-2xl bg-brand-gradient px-4 py-3 text-sm font-semibold text-primary-foreground shadow-brand sm:flex"
-              style={{ animationDelay: "1.2s" }}
-            >
-              <ChefHat className="h-5 w-5" /> Cozinha
+        <Reveal delay={150}>
+          <div className="relative isolate aspect-[5/4] overflow-hidden rounded-2xl border border-primary-foreground/15 bg-navy shadow-soft sm:aspect-[4/3]">
+            <img src="/delivery-maxx-hero.webp" alt="" width={1200} height={800} fetchPriority="high" className="absolute inset-0 -z-20 size-full object-cover" />
+            <div className="absolute inset-0 -z-10 bg-linear-to-t from-navy-3/90 via-transparent to-transparent" />
+            <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center gap-1.5 sm:inset-x-5 sm:bottom-5 sm:gap-2">
+              {channels.map(({ label, icon: Icon, tone }) => (
+                <span key={label} className="inline-flex items-center gap-1 rounded-full bg-background px-2 py-1.5 text-[11px] font-bold text-navy sm:px-3 sm:text-xs">
+                  <Icon aria-hidden className={`size-3.5 ${tone}`} />{label}
+                </span>
+              ))}
+              <span className="inline-flex items-center gap-1 rounded-full bg-brand px-2.5 py-1.5 text-[11px] font-bold text-navy-3 sm:text-xs">
+                <ArrowRight aria-hidden className="size-3.5" /> Fila única
+              </span>
             </div>
           </div>
         </Reveal>
       </div>
-      <svg className="absolute -bottom-px left-0 block h-20 w-full text-background" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden>
-        <path fill="currentColor" d="M0 80V40C240 0 480 0 720 30s480 40 720 0v50z" />
-      </svg>
     </section>
   );
 }
@@ -205,23 +168,26 @@ const steps = [
   {
     icon: MessageCircle,
     title: "O cliente pede pelo WhatsApp",
+    stage: "Pedido no WhatsApp",
     text: "Ele escolhe um hambúrguer, pede sem cebola e confirma o pedido com o Léo.",
   },
   {
     icon: LayoutList,
     title: "O pedido aparece na fila do restaurante",
+    stage: "Pedido na fila",
     text: "A equipe vê de onde ele veio, quais são os itens e o que o cliente pediu de diferente.",
   },
   {
     icon: ChefHat,
     title: "A cozinha recebe a instrução de preparo",
+    stage: "Pedido na cozinha",
     text: "A observação acompanha o pedido. A equipe pode preparar e embalar sem voltar à conversa para conferir.",
   },
 ];
 
 function Steps() {
   return (
-    <section className="relative bg-background py-24">
+    <section className="relative bg-surface py-14 md:py-20">
       <div className="absolute inset-x-0 top-0 h-full bg-dots opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
       <div className="relative mx-auto max-w-[1180px] px-5">
         <Reveal className="max-w-3xl">
@@ -236,19 +202,22 @@ function Steps() {
         </Reveal>
         <ol className="mt-14 grid gap-6 md:grid-cols-3">
           {steps.map((s, i) => (
-            <Reveal key={s.title} delay={i * 120}>
-              <li className="group relative h-full rounded-[24px] border border-border bg-background p-8 shadow-soft transition-transform hover:-translate-y-1.5">
-                <span className="absolute right-6 top-5 text-6xl font-extrabold text-navy/[0.06]">{i + 1}</span>
-                <span className="icon-pop grid h-14 w-14 place-items-center rounded-2xl bg-brand-soft text-brand-dark">
-                  <s.icon className="h-7 w-7" />
-                </span>
-                <h3 className="mt-6 text-xl font-bold text-navy">
-                  {i + 1}. {s.title}
-                </h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{s.text}</p>
-                <div className="mt-6 h-1 w-12 rounded-full bg-brand-gradient transition-all duration-500 group-hover:w-24" />
-              </li>
-            </Reveal>
+            <li key={s.title}>
+              <Reveal delay={i * 120} className="h-full overflow-hidden rounded-2xl border border-border bg-background shadow-soft">
+                <div aria-hidden className="grid min-h-32 place-items-center bg-hero p-4">
+                  <div className="w-full max-w-52 rounded-xl border border-primary-foreground/15 bg-background p-3">
+                    <div className="flex items-center gap-2 text-xs font-bold text-navy">
+                      <s.icon className="size-4 shrink-0 text-brand-dark" />{s.stage}
+                    </div>
+                    <div className="mt-2 rounded-lg bg-surface px-2.5 py-2 text-xs font-medium text-navy">Hambúrguer · sem cebola</div>
+                  </div>
+                </div>
+                <div className="p-5">
+                  <h3 className="text-xl font-bold text-navy">{s.title}</h3>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{s.text}</p>
+                </div>
+              </Reveal>
+            </li>
           ))}
         </ol>
         <Reveal className="mt-12 flex justify-center">
@@ -273,7 +242,7 @@ function Benefits() {
     },
   ];
   return (
-    <section className="bg-surface py-24">
+    <section className="bg-surface py-14 md:py-20">
       <div className="mx-auto max-w-[1180px] px-5">
         <Reveal className="text-center">
           <Tag>Rotina do restaurante</Tag>
@@ -324,7 +293,7 @@ function Switching() {
     },
   ];
   return (
-    <section className="relative overflow-hidden bg-hero py-24 text-primary-foreground">
+    <section className="relative overflow-hidden bg-hero py-14 text-primary-foreground md:py-20">
       <div className="absolute inset-0 bg-grid opacity-50" />
       <div className="anim-blob absolute -left-32 top-10 h-80 w-80 bg-brand/20 blur-3xl" />
       <div className="relative mx-auto max-w-[1180px] px-5">
@@ -368,20 +337,17 @@ function DemoForm() {
   const input =
     "w-full rounded-xl border border-border bg-surface px-4 py-3.5 text-sm text-foreground outline-hidden transition focus:border-brand focus:bg-background focus:ring-4 focus:ring-brand/15";
   return (
-    <section id="demonstracao" className="scroll-mt-20 bg-background py-24">
+    <section id="demonstracao" className="scroll-mt-20 bg-navy-3 py-14 md:py-20">
       <div className="mx-auto grid max-w-[1180px] gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <Reveal>
-          <Tag>Demonstração</Tag>
-          <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-navy sm:text-[2.6rem]">
+          <Tag dark>Demonstração</Tag>
+          <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-primary-foreground sm:text-[2.6rem]">
             Solicite uma demonstração do Delivery Maxx
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-5 text-lg leading-relaxed text-primary-foreground/75">
             Conte como seu restaurante recebe pedidos hoje. Assim, a conversa pode começar pelos canais que você já usa e
             pelo ponto da operação que quer resolver.
           </p>
-          <div className="mt-10 hidden rounded-[24px] bg-hero p-6 text-primary-foreground lg:block">
-            <img src={logo.url} alt="" className="h-12 w-auto" width={134} height={48} loading="lazy" />
-          </div>
         </Reveal>
         <Reveal delay={150}>
           <div className="rounded-[28px] border border-border bg-background p-7 shadow-soft sm:p-10">
@@ -430,7 +396,7 @@ function DemoForm() {
                 </fieldset>
                 <button
                   type="submit"
-                  className="group flex w-full items-center justify-center gap-2 rounded-full bg-brand-gradient px-7 py-4 text-sm font-bold text-primary-foreground shadow-brand transition-transform hover:-translate-y-0.5"
+                  className="group flex w-full items-center justify-center gap-2 rounded-lg bg-brand-gradient px-7 py-4 text-sm font-bold text-primary-foreground shadow-brand transition-transform hover:-translate-y-0.5"
                 >
                   Solicitar demonstração
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -456,7 +422,7 @@ function Faq() {
     },
   ];
   return (
-    <section className="bg-surface py-24">
+    <section className="bg-surface py-14 md:py-20">
       <div className="mx-auto max-w-3xl px-5">
         <Reveal className="text-center">
           <Tag>FAQ</Tag>

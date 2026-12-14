@@ -86,12 +86,12 @@
   --brand: oklch(0.73 0.17 60);
   --brand-dark: oklch(0.62 0.16 55);
   --brand-soft: oklch(0.97 0.03 75);
-  --navy: oklch(0.27 0.08 258);
-  --navy-2: oklch(0.32 0.09 258);
-  --navy-3: oklch(0.21 0.06 258);
+  --navy: oklch(0.24 0.012 55);
+  --navy-2: oklch(0.29 0.018 55);
+  --navy-3: oklch(0.15 0.008 55);
   --success: oklch(0.63 0.15 155);
-  --surface: oklch(0.977 0.004 265);
-  --gradient-hero: linear-gradient(135deg, oklch(0.21 0.06 258), oklch(0.36 0.1 255));
+  --surface: oklch(0.972 0.016 77);
+  --gradient-hero: linear-gradient(125deg, oklch(0.12 0.004 55), oklch(0.22 0.025 55));
   --gradient-brand: linear-gradient(135deg, oklch(0.78 0.16 65), oklch(0.66 0.17 50));
   --shadow-soft: 0 24px 70px color-mix(in oklab, var(--navy-3) 13%, transparent);
   --shadow-brand: 0 14px 34px color-mix(in oklab, var(--brand) 40%, transparent);
